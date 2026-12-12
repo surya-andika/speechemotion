@@ -2,7 +2,9 @@
 
 **Deteksi Emosi & Intensitas dari Rekaman Suara Berbasis Deep Learning**
 
-[![Python](https://img.shields.io/badge/Python-3.9%2B-blue)](https://www.python.org/)
+🚀 **[Coba demo langsung](https://ai-speech-emotion.streamlit.app/)** (aplikasi bisa butuh ~30 detik untuk bangun kalau sedang tidur)
+
+[![Python](https://img.shields.io/badge/Python-3.12-blue)](https://www.python.org/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-App-ff4b4b)](https://streamlit.io/)
 [![TensorFlow](https://img.shields.io/badge/TensorFlow-Keras-orange)](https://www.tensorflow.org/)
 
@@ -52,7 +54,7 @@ speechemotion/
 └── database_pembelajaran_baru.csv  # Dibuat otomatis saat pengguna mengirim koreksi
 ```
 
-> ⚠️ **Catatan:** File `model_multitask.h5` dirujuk oleh `app.py` namun **tidak disertakan** dalam repositori ini. Pastikan model tersebut ditempatkan pada direktori yang sama dengan `app.py` sebelum menjalankan aplikasi.
+> **Catatan:** Model `model_multitask.h5` dan label encoder (`.pkl`) sudah ada di repositori ini, jadi aplikasi bisa langsung dijalankan. Label encoder disimpan dengan scikit-learn 1.6.1, jadi pakai versi yang tertulis di `requirements.txt`.
 
 ---
 
@@ -60,14 +62,14 @@ speechemotion/
 
 ### Prasyarat
 
-- Python 3.9 atau lebih baru
+- Python 3.12 (versi yang dipakai di Streamlit Community Cloud)
 - File model `model_multitask.h5` (hasil pelatihan terpisah)
 
 ### Langkah Instalasi
 
 ```bash
 # 1. Clone repository
-git clone https://github.com/suryaandika3005/speechemotion.git
+git clone https://github.com/surya-andika/speechemotion.git
 cd speechemotion
 
 # 2. Buat virtual environment (opsional tapi disarankan)
