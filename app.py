@@ -102,7 +102,7 @@ uploaded_file = st.file_uploader("📂 Pilih file audio (.wav)", type=['wav'], l
 if uploaded_file is not None:
     st.audio(uploaded_file, format='audio/wav')
     
-    if st.button("🧠 Analisis Audio Sekarang", use_container_width=True, type="primary"):
+    if st.button("🧠 Analisis Audio Sekarang", width="stretch", type="primary"):
         with st.spinner("Memproses audio..."):
             try:
                 audio_data, sample_rate = librosa.load(uploaded_file, sr=None)
