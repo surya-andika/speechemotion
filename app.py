@@ -10,7 +10,7 @@ from tensorflow.keras.models import load_model
 
 # --- KONFIGURASI HALAMAN ---
 st.set_page_config(page_title="Speech Emotion AI", page_icon="🎙️", layout="centered")
-st.title("🎙️ Deteksi Emosi Suara AI")
+st.title("Deteksi Emosi Suara AI")
 st.write("Upload rekaman suara, dan AI akan mendeteksi emosi dari suara tersebut.")
 
 # --- FUNGSI MEMUAT MODEL ---
@@ -97,12 +97,12 @@ def simpan_feedback(nama_file, emosi_benar, intensitas_benar):
 
 # --- UI: AREA UPLOAD ---
 st.write("---")
-uploaded_file = st.file_uploader("📂 Pilih file audio (.wav)", type=['wav'], label_visibility="collapsed")
+uploaded_file = st.file_uploader("Pilih file audio (.wav)", type=['wav'], label_visibility="collapsed")
 
 if uploaded_file is not None:
     st.audio(uploaded_file, format='audio/wav')
     
-    if st.button("🧠 Analisis Audio Sekarang", width="stretch", type="primary"):
+    if st.button("Analisis Audio Sekarang", width="stretch", type="primary"):
         with st.spinner("Memproses audio..."):
             try:
                 audio_data, sample_rate = librosa.load(uploaded_file, sr=None)
@@ -135,25 +135,25 @@ if st.session_state.get('analisis_selesai', False):
     # 1. TAMPILAN DEFAULT (Hanya kesimpulan utama, bersih dan jelas)
     col1, col2 = st.columns(2)
     with col1:
-        st.metric(label="🎭 Emosi Utama", value=st.session_state.hasil_emosi.upper())
+        st.metric(label="Emosi Utama", value=st.session_state.hasil_emosi.upper())
     with col2:
-        st.metric(label="⚡ Intensitas", value=st.session_state.hasil_int.upper())
+        st.metric(label="Intensitas", value=st.session_state.hasil_int.upper())
     
     st.write("---")
     
     # 2. FITUR ADVANCED: TIMELINE (Disembunyikan dalam Expander)
-    with st.expander("📊 Lihat Detail Timeline Perubahan Emosi"):
+    with st.expander("Lihat Detail Timeline Perubahan Emosi"):
         if st.session_state.durasi_total >= 3.0:
             st.caption("AI membedah perubahan emosi dari detik ke detik.")
             hasil_timeline = deteksi_timeline_emosi(st.session_state.audio_data, st.session_state.sample_rate, model, le_emo, le_int)
             if hasil_timeline:
                 for kejadian in hasil_timeline:
-                    st.markdown(f"**`{kejadian['start']:04.1f}s - {kejadian['end']:04.1f}s`** &nbsp; ➔ &nbsp; **{kejadian['emosi']}** ({kejadian['intensitas']})")
+                    st.markdown(f"**`{kejadian['start']:04.1f}s - {kejadian['end']:04.1f}s`** &nbsp; → &nbsp; **{kejadian['emosi']}** ({kejadian['intensitas']})")
         else:
             st.info("Audio terlalu pendek (minimal 3 detik) untuk memunculkan grafik timeline.")
 
     # 3. FITUR ADVANCED: FEEDBACK (Disembunyikan dalam Expander)
-    with st.expander("🛠️ AI Salah Tebak? Berikan Koreksi"):
+    with st.expander("AI Salah Tebak? Berikan Koreksi"):
         st.caption("Bantu kami mengumpulkan data logat baru agar AI semakin cerdas.")
         with st.form("form_koreksi", border=False):
             koreksi_emo = st.selectbox("Emosi Seharusnya:", le_emo.classes_)
